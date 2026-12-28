@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Likolo e.V.</title>
+<meta name="claude:search" content="Website-Entwurf des Vereins Likolo e.V. aus Essen: große Bildkacheln zu den Veranstaltungen NTU. und Kulturen.Treff Mosaik, dazu Visionen, Über uns und Mitmachen. Umschaltbar auf Deutsch, Französisch, Englisch, Niederländisch und Lingala. Association website, landing page.">
+<meta name="description" content="Likolo e.V. schafft Räume für Sichtbarkeit, Kreativität und kulturelle Teilhabe. Rückblick auf die Kunstausstellung NTU. in Essen.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light;--sky:#4aacea;--pale:#f3f5f7;--ink:#07090c;--gap:12px;--head:68px;--pad:clamp(20px,3.4vw,56px);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(50px,9.4vw,168px)}
+h2{font-size:clamp(42px,6.4vw,108px)}
+h3{font-size:clamp(28px,3vw,48px)}
+a{color:inherit}img{display:block;max-width:100%}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgb(255 255 255/.9);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+header>div{display:flex;align-items:center;gap:0 32px;height:var(--head);padding-inline:var(--pad)}
+header img{height:42px;width:auto}
+nav{display:flex;gap:30px;margin-left:auto}
+nav a{flex:none;text-decoration:none;font-size:15px;padding-block:10px;opacity:.75;transition:opacity .2s}
+nav a:hover{opacity:1}
+.langs{display:flex}
+.langs button{min-width:40px;height:44px;border:0;background:none;font-size:14px;opacity:.6;position:relative}
+.langs button:hover,.langs button[aria-pressed=true]{opacity:1}
+.langs button[aria-pressed=true]{font-weight:600}
+.langs button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 11px 6px;height:3px;background:var(--sky)}
+
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:6px 24px;border:0;border-radius:24px;background:#fff;color:var(--ink);font-weight:500;font-size:16px;letter-spacing:-.01em;text-decoration:none;transition:background .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--sky)}.btn:active{transform:scale(.96)}
+.btn.line{background:rgb(255 255 255/.16);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn.line:hover{background:#fff;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+main{display:grid;gap:var(--gap)}
+.tile{position:relative;overflow:clip;isolation:isolate;display:flex;align-items:end;min-height:min(94svh,1000px);color:#fff;background:var(--ink)}
+.tile>img{position:absolute;z-index:-1;inset:-2%;width:104%;max-width:none;height:104%;object-fit:cover;translate:calc(var(--px,0)*-16px) calc(var(--py,0)*-16px);transition:translate .5s var(--ease),transform .9s var(--ease)}
+.tile>div{position:relative;width:100%;padding:180px var(--pad) var(--pad);background:linear-gradient(transparent,rgb(4 8 14/.84))}
+.tile p{max-width:32em;margin-top:16px;font-size:clamp(17px,1.5vw,23px);line-height:1.4}
+.tile b{display:block;font-weight:600}
+/* Licht folgt dem Mauszeiger */
+.tile::after,.plain::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgb(74 172 234/.42),transparent)}
+@media(hover:hover){.tile:hover>img{transform:scale(1.045)}.tile:hover::after,.plain:hover::after{opacity:1}}
+.top{min-height:100svh}
+.ntu h2{font-size:clamp(110px,27vw,520px);line-height:.76;margin-left:-.05em}
+.ntu p{margin-top:36px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.two .tile{min-height:min(86svh,860px)}
+
+.trio .tile{min-height:min(80svh,780px)}.trio h2{font-size:clamp(34px,3.5vw,64px)}
+
+.plain{position:relative;isolation:isolate;overflow:clip;background:var(--pale);padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.dark{background:var(--ink);color:#fff}.blue{background:var(--sky)}
+.blue::after{background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgb(255 255 255/.45),transparent)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.facts li{min-height:32vw}
+.facts b{font-size:clamp(96px,12.4vw,260px);font-weight:600;line-height:.8;letter-spacing:-.07em;transition:transform .5s var(--ease);transform-origin:0 100%}
+.facts li:hover b{transform:translateY(-10px)}
+.facts span{font-size:clamp(18px,1.7vw,26px);letter-spacing:-.02em}
+
+.know{padding-block:clamp(72px,9vw,150px);overflow:clip}
+.bar{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:0 var(--pad) clamp(28px,4vw,56px)}
+.arr{display:flex;gap:8px}
+.arr button{width:52px;height:52px;border:0;border-radius:50%;background:var(--pale);display:grid;place-items:center;transition:background .25s}
+.arr button:hover{background:var(--sky)}
+.arr svg,.x svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rail{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.rail .tile{flex:none;width:min(1100px,76vw);min-height:min(76svh,720px);scroll-snap-align:start}
+.rail p{margin:0 0 8px}
+
+.vision{min-height:100svh}
+.vision>img{opacity:0;transition:opacity .7s,transform 1.4s var(--ease),translate .5s var(--ease)}
+.vision>img.on{opacity:1}
+.vision>div{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:60px;padding-top:var(--pad);background:rgb(4 8 14/.62)}
+.vision h2{font-size:clamp(24px,2.2vw,36px);letter-spacing:-.03em}
+.vision li{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:8px 40px;align-items:end;padding-block:clamp(14px,1.6vw,26px);border-top:1px solid rgb(255 255 255/.3)}
+.vision h3{font-size:clamp(40px,9.4vw,170px);line-height:1;transition:transform .5s var(--ease),color .3s}
+.vision li.on h3{color:var(--sky)}
+@media(hover:hover){.vision li.on h3{transform:translateX(.12em)}}
+.vision li p{margin:0 0 .6em}
+
+.name{min-height:min(92svh,940px)}
+.words{display:flex;flex-wrap:wrap;gap:0 .32em;font-size:clamp(58px,12.4vw,230px);font-weight:600;letter-spacing:-.06em;line-height:1.04}
+.words button{border:0;padding:0;background:none;white-space:nowrap;transition:transform .45s var(--ease);text-decoration:none;text-decoration-thickness:.07em;text-underline-offset:.1em}
+.words button:hover{transform:translateY(-.13em)}
+.words button[aria-pressed=true]{text-decoration-line:underline;text-decoration-color:#fff}
+.name .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 60px;align-items:end}
+.name .txt p{font-size:clamp(18px,1.7vw,26px);line-height:1.4;letter-spacing:-.015em}
+.name .txt p+p{margin-top:12px}
+
+.join .three li{min-height:clamp(240px,27vw,460px)}
+.join h2{padding:clamp(72px,9vw,150px) var(--pad) clamp(28px,4vw,56px)}
+.join li p{font-size:20px;line-height:1.4;max-width:20em}
+.contact{margin-top:var(--gap);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--gap);padding:var(--pad);background:var(--ink);color:#fff}
+.contact dt{opacity:.7;font-size:16px}.contact dd{font-size:clamp(20px,2vw,30px);letter-spacing:-.03em}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad);font-size:14px}
+footer span:first-child{margin-right:auto}
+
+dialog{width:min(1100px,100% - 24px);max-height:92svh;border:0;padding:clamp(24px,5vw,72px);color:var(--ink);background:#fff;scrollbar-width:thin}
+dialog::backdrop{background:rgb(4 8 14/.7);backdrop-filter:blur(14px)}
+dialog h2{padding-right:60px}
+dialog p{margin-top:22px;font-size:20px;max-width:40em}
+dialog .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+dialog .pics img{width:100%;height:clamp(180px,38vw,460px);object-fit:cover}
+.x{position:sticky;float:right;top:0;width:48px;height:48px;border:0;border-radius:50%;background:var(--pale);display:grid;place-items:center;z-index:2;transition:background .25s}
+.x:hover{background:var(--sky)}
+
+@media(max-width:1020px){
+ :root{--head:100px}
+ header>div{flex-wrap:wrap;align-content:center;justify-content:space-between}
+ header img{height:38px}
+ nav{order:3;width:100%;margin:0;justify-content:space-between;gap:12px;overflow-x:auto;scrollbar-width:none}
+ nav a{padding-block:6px}
+}
+@media(max-width:760px){
+ :root{--gap:8px}
+ nav a{font-size:14px}
+ .two,.three,.contact,.name .txt,.vision li{grid-template-columns:minmax(0,1fr)}
+ .two .tile,.trio .tile{min-height:80svh}
+ .tile>div{padding-top:120px}
+ .facts li{min-height:240px}
+ .rail .tile{width:84vw;min-height:66svh}
+ .bar{align-items:start;flex-direction:column}
+ .vision>div{padding-top:32px}.vision h3{font-size:12vw}
+ .words{font-size:17vw}
+}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.tile:not(.vision,.rail .tile)>img{animation:zoom linear both;animation-timeline:view()}}}
+@keyframes zoom{from{scale:1.16}to{scale:1}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.tile>img{translate:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div>
+ <a href="#top"><img src="logo.png" width="933" height="418" alt="Likolo e.V."></a>
+ <nav>
+  <a href="#events" data-t="navEvents">Veranstaltungen</a>
+  <a href="#vision" data-t="navVision">Visionen</a>
+  <a href="#name" data-t="navAbout">Über uns</a>
+  <a href="#join" data-t="navJoin">Mitmachen</a>
+ </nav>
+ <div class="langs" role="group" aria-label="Sprache / Language">
+  <button data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+  <button data-lang="fr" lang="fr" aria-label="Français">FR</button>
+  <button data-lang="en" lang="en" aria-label="English">EN</button>
+  <button data-lang="nl" lang="nl" aria-label="Nederlands">NL</button>
+  <button data-lang="ln" lang="ln" aria-label="Lingala">LN</button>
+ </div>
+</div></header>
+
+<main id="top">
+<section class="tile top"><img src="bilder/hero.jpg" alt="" fetchpriority="high" style="object-position:42% 30%"><div>
+ <h1 data-t="h1">Gemeinsam hoch hinaus</h1>
+ <div class="acts"><a class="btn" href="#events" data-t="navEvents">Veranstaltungen</a><a class="btn line" href="#join" data-t="navJoin">Mitmachen</a></div></div></section>
+
+<section class="tile ntu" id="events"><img src="bilder/ntu-1.jpg" alt="" style="object-position:62% 40%"><div>
+ <h2>NTU.</h2>
+ <p><b data-t="ntuSub">Die Kunstausstellung mit neun jungen afrodiasporischen Künstler:innen.</b><span data-t="ntuDate">18. September bis 14. November 2026, Volkshochschule Essen</span></p>
+ <div class="acts"><button class="btn" data-open="d-ntu" data-t="more">Mehr erfahren</button></div></div></section>
+
+<ul class="three facts">
+ <li class="plain"><span data-t="f1">Künstler:innen aus NRW</span><b>9</b></li>
+ <li class="plain dark"><span data-t="f2">Etagen voller Kunst</span><b>3</b></li>
+ <li class="plain blue"><span data-t="f3">Gäste zur Eröffnung</span><b>100+</b></li>
+</ul>
+
+<div class="two">
+ <article class="tile"><img src="bilder/vernissage.jpg" alt="" loading="lazy" style="object-position:68% 50%"><div>
+  <h2 data-t="vern">Vernissage</h2>
+  <p><b data-t="vernDate">18. September 2026</b><span data-t="vernSub">Ein Abend voller Menschen, Musik und Geschichten.</span></p>
+  <div class="acts"><button class="btn" data-open="d-vern" data-t="more">Mehr erfahren</button></div></div></article>
+ <article class="tile"><img src="bilder/finissage.jpg" alt="" loading="lazy" style="object-position:50% 25%"><div>
+  <h2 data-t="fin">Finissage</h2>
+  <p><b data-t="finDate">14. November 2026</b><span data-t="finSub">Besteht Gemeinschaft schon, oder entsteht sie erst durch gemeinsames Handeln?</span></p>
+  <div class="acts"><button class="btn" data-open="d-fin" data-t="more">Mehr erfahren</button></div></div></article>
+</div>
+
+<article class="tile"><img src="bilder/mosaik.jpg" alt="" loading="lazy" style="object-position:50% 60%"><div>
+ <h2>Kulturen.Treff Mosaik</h2>
+ <p><b data-t="mosDate">Sommer 2025, Essen</b><span data-t="mosaik">Drei Veranstaltungen rund um Musik, Küche und Haarkultur.</span></p>
+ <div class="acts"><button class="btn" data-open="d-mos" data-t="more">Mehr erfahren</button></div></div></article>
+
+<div class="three trio">
+ <article class="tile"><img src="bilder/rumba.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div>
+  <h2>Rumba Mosaik</h2>
+  <p><b>Volkshochschule Essen</b><span data-t="rumSub">Kongolesische Rumba, live auf der Bühne.</span></p>
+  <div class="acts"><button class="btn" data-open="d-rum" data-t="more">Mehr erfahren</button></div></div></article>
+ <article class="tile"><img src="bilder/koch.jpg" alt="" loading="lazy" style="object-position:40% 20%"><div>
+  <h2>Koch Mosaik</h2>
+  <p><b>VielRespektZentrum Essen</b><span data-t="kochSub">Nigerianische und türkische Küche, gemeinsam gekocht.</span></p>
+  <div class="acts"><button class="btn" data-open="d-koch" data-t="more">Mehr erfahren</button></div></div></article>
+ <article class="tile"><img src="bilder/salon.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div>
+  <h2>Salon Mosaik</h2>
+  <p><b>Salon Galo</b><span data-t="salSub">Schwarze Haarkultur, erzählt und geflochten.</span></p>
+  <div class="acts"><button class="btn" data-open="d-sal" data-t="more">Mehr erfahren</button></div></div></article>
+</div>
+
+<section class="know">
+ <div class="bar"><h2 data-t="knowH">NTU. kennenlernen</h2>
+  <div class="arr"><button id="prev" aria-label="←"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" aria-label="→"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+ <ul class="rail" id="rail" tabindex="0">
+  <li class="tile"><img src="bilder/musik.jpg" alt="" loading="lazy" style="object-position:30% 30%"><div><p data-t="c2">Musik</p><h3 data-t="c2p">DJ-Sets, R&amp;B und Neo-Soul live.</h3></div></li>
+  <li class="tile"><img src="bilder/dialog.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div><p data-t="c3">Dialog</p><h3 data-t="c3p">Das Mikrofon geht ans Publikum.</h3></div></li>
+  <li class="tile"><img src="bilder/kunst.jpg" alt="" loading="lazy" style="object-position:50% 36%"><div><p data-t="c1">Kunst</p><h3 data-t="c1p">Fotografie, Malerei, Skulptur, Textil.</h3></div></li>
+  <li class="tile"><img src="bilder/erinnerung.jpg" alt="" loading="lazy"><div><p data-t="c4">Erinnerung</p><h3 data-t="c4p">Herkunft, Erbe und Zukunft.</h3></div></li>
+  <li class="tile"><img src="bilder/poesie.jpg" alt="" loading="lazy" style="object-position:44% 50%"><div><p data-t="c5">Poesie</p><h3 data-t="c5p">Eigene Worte, eigene Stimme.</h3></div></li>
+  <li class="tile"><img src="bilder/begegnung.jpg" alt="" loading="lazy" style="object-position:50% 22%"><div><p data-t="c6">Begegnung</p><h3 data-t="c6p">Gespräche abseits der Bühne.</h3></div></li>
+ </ul>
+</section>
+
+<section class="tile vision" id="vision">
+ <img class="on" src="bilder/vision-1.jpg" alt="" loading="lazy"><img src="bilder/vision-2.jpg" alt="" loading="lazy" style="object-position:50% 38%"><img src="bilder/vision-3.jpg" alt="" loading="lazy">
+ <div><h2 data-t="visH">Unsere Visionen</h2>
+ <ul>
+  <li class="on"><h3 data-t="v1">Sichtbarkeit</h3><p data-t="v1p">Junge Stimmen der Diaspora erzählen ihre Geschichten selbst.</p></li>
+  <li><h3 data-t="v2">Kreativität</h3><p data-t="v2p">Kunst wird zum Instrument für positive Veränderung.</p></li>
+  <li><h3 data-t="v3">Teilhabe</h3><p data-t="v3p">Kultur bringt Menschen unterschiedlicher Herkunft zusammen.</p></li>
+ </ul></div>
+</section>
+
+<section class="plain blue name" id="name">
+ <div class="words">
+  <button data-lang="ln" lang="ln">likolo</button>
+  <button data-lang="de" lang="de">oben</button>
+  <button data-lang="fr" lang="fr">en haut</button>
+  <button data-lang="en" lang="en">up</button>
+  <button data-lang="nl" lang="nl">boven</button>
+ </div>
+ <div class="txt"><h2 data-t="nameH">Likolo heißt oben</h2>
+  <div><p data-t="lead">Likolo ist Lingala und bedeutet „oben“ oder „hoch“. Unter diesem Namen kommen wir als Verein zusammen.</p>
+  <p data-t="hint">Klick auf ein Wort und die Seite wechselt die Sprache.</p></div></div>
+</section>
+
+<article class="tile"><img src="bilder/gruppe.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div>
+ <h2 data-t="teamH">Zusammen möglich gemacht</h2>
+ <p data-t="teamP">Danke an die Volkshochschule Essen, alle Künstler:innen, die Mitwirkenden und alle Gäste, die NTU. mitgestaltet haben.</p></div></article>
+
+<section class="join" id="join">
+ <h2 data-t="joinH">Komm mit nach oben</h2>
+ <ul class="three">
+  <li class="plain"><h3 data-t="j1">Mitglied werden</h3><p data-t="j1p">Gehör dazu und gestalte den Verein mit.</p></li>
+  <li class="plain"><h3 data-t="j2">Mithelfen</h3><p data-t="j2p">Pack mit an, einmalig oder regelmäßig.</p></li>
+  <li class="plain"><h3 data-t="j3">Spenden</h3><p data-t="j3p">Unterstütze unsere Arbeit mit einem Beitrag.</p></li>
+ </ul>
+ <dl class="contact">
+  <div><dt data-t="mail">E-Mail</dt><dd data-t="soon">folgt</dd></div>
+  <div><dt data-t="phone">Telefon</dt><dd data-t="soon">folgt</dd></div>
+  <div><dt data-t="addr">Adresse</dt><dd data-t="soon">folgt</dd></div>
+ </dl>
+</section>
+</main>
+
+<footer><span>Likolo e.V.</span><span data-t="imprint">Impressum folgt</span><span data-t="privacy">Datenschutz folgt</span></footer>
+
+<dialog id="d-ntu" aria-label="NTU."><button class="x" aria-label="×"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+ <h2>NTU.</h2>
+ <p data-t="ntu1">Mit NTU. wollten wir jungen afrodiasporischen Kunstschaffenden eine professionelle Plattform bieten, auf der sie ihre Geschichten selbstbestimmt präsentieren. Im Mittelpunkt standen Identität, Erinnerung, Migration, Zugehörigkeit, kulturelles Erbe und Zukunft.</p>
+ <p data-t="ntu2">Der Titel knüpft an Begriffe wie Muntu, Bantu und Ubuntu an. Er steht für Menschlichkeit, Zusammenhalt und Gemeinschaft.</p>
+ <div class="pics"><img src="bilder/ntu-1.jpg" alt="" loading="lazy"><img src="bilder/ntu-2.jpg" alt="" loading="lazy"></div></dialog>
+<dialog id="d-vern" aria-label="Vernissage"><button class="x" aria-label="×"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+ <h2 data-t="vern">Vernissage</h2>
+ <p data-t="vern1">Über 100 Gäste kamen zur Eröffnung, darunter die Bürgermeisterin der Stadt Essen und der Leiter der Volkshochschule. Die Künstler:innen stellten sich und ihre Werke persönlich vor.</p>
+ <p data-t="vern2">DJ Katana aus London legte auf, Maame trug Poesie vor und der R&amp;B-Sänger Sumpa sang live.</p>
+ <div class="pics"><img src="bilder/vern-1.jpg" alt="" loading="lazy"><img src="bilder/vern-2.jpg" alt="" loading="lazy"></div></dialog>
+<dialog id="d-fin" aria-label="Finissage"><button class="x" aria-label="×"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+ <h2 data-t="fin">Finissage</h2>
+ <p data-t="fin1">Zum Abschluss sprach Jonas Bidiamba über Black Community: Besteht Gemeinschaft bereits, oder entsteht sie erst durch gemeinsames Handeln? Daraus wurde ein intensives Gespräch über Zusammenhalt und Verantwortung.</p>
+ <p data-t="fin2">DJ Foudjo begleitete den Abend, die Neo-Soul-Künstlerin abenasua trat live auf.</p>
+ <div class="pics"><img src="bilder/fin-1.jpg" alt="" loading="lazy"><img src="bilder/fin-2.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div></dialog>
+
+<dialog id="d-mos" aria-label="Kulturen.Treff Mosaik"><button class="x" aria-label="×"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+ <h2>Kulturen.Treff Mosaik</h2>
+ <p data-t="mos1">Im Sommer 2025 haben wir im Stadtbezirk I in Essen drei Veranstaltungen umgesetzt: Rumba Mosaik, Koch Mosaik und Salon Mosaik. Sie brachten Menschen verschiedener Herkunft und Altersgruppen zusammen.</p>
+ <p data-t="mos2">Gefördert wurde das Projekt aus dem Folk Fonds über das Kulturamt der Stadt Essen. Danke an die Volkshochschule Essen und das VielRespektZentrum für die Räume.</p>
+ <div class="pics"><img src="bilder/mosaik-1.jpg" alt="" loading="lazy"><img src="bilder/mosaik-2.jpg" alt="" loading="lazy"></div></dialog>
+<dialog id="d-rum" aria-label="Rumba Mosaik"><button class="x" aria-label="×"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+ <h2>Rumba Mosaik</h2>
+ <p data-t="rum1">Im Mittelpunkt stand die kongolesische Rumba: ihre Geschichte, ihr Rhythmus und ihre Bedeutung für die afrikanische Diaspora. Jonas Bidiamba erzählte in seinem Vortrag, wie sie entstand und sich entwickelte.</p>
+ <p data-t="rum2">DJ Yannski legte Klassiker und moderne Rumba auf, die Liveband Felis Hausband spielte ein Konzert. Pembeles Kitchen servierte kongolesisches Fingerfood. Rund 40 Gäste waren dabei.</p>
+ <div class="pics"><img src="bilder/rumba-1.jpg" alt="" loading="lazy"><img src="bilder/rumba-2.jpg" alt="" loading="lazy"></div></dialog>
+<dialog id="d-koch" aria-label="Koch Mosaik"><button class="x" aria-label="×"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+ <h2>Koch Mosaik</h2>
+ <p data-t="koch1">15 Teilnehmende kochten im VielRespektZentrum Essen gemeinsam in kleinen Gruppen. Unter Anleitung der Köche Jeffrey und Muntu trafen nigerianische und türkische Küche aufeinander.</p>
+ <p data-t="koch2">Dabei wurde viel erzählt, gelacht und voneinander gelernt. Zum Abschluss aßen alle zusammen.</p>
+ <div class="pics"><img src="bilder/koch-1.jpg" alt="" loading="lazy"><img src="bilder/koch-2.jpg" alt="" loading="lazy"></div></dialog>
+<dialog id="d-sal" aria-label="Salon Mosaik"><button class="x" aria-label="×"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+ <h2>Salon Mosaik</h2>
+ <p data-t="sal1">Phyllis Fuseini eröffnete den Abend im Salon Galo mit einem persönlichen Impuls zur Schwarzen Haarkultur und ihrer Bedeutung als Ausdruck von Identität, Widerstand und Kreativität.</p>
+ <p data-t="sal2">Danach wurde ausprobiert: stylen, flechten, Dreadlocks häkeln und Haare einnähen. Höhepunkt war ein Live-Haarschnitt, begleitet von einem DJ-Set.</p>
+ <div class="pics"><img src="bilder/salon-1.jpg" alt="" loading="lazy"><img src="bilder/salon-2.jpg" alt="" loading="lazy"></div></dialog>
+
+<script>
+{
+// Deutsch steht direkt im HTML. Weitere Sprachen hier pflegen, Schlüssel = data-t.
+const T={
+fr:{navEvents:"Événements",navVision:"Visions",navAbout:"Qui sommes-nous",navJoin:"Participer",h1:"Ensemble, toujours plus haut",more:"En savoir plus",
+ntuSub:"L’exposition de neuf jeunes artistes afrodiasporiques.",ntuDate:"Du 18 septembre au 14 novembre 2026, Volkshochschule d’Essen",
+f1:"artistes de Rhénanie-du-Nord-Westphalie",f2:"étages remplis d’art",f3:"personnes au vernissage",
+vern:"Vernissage",vernDate:"18 septembre 2026",vernSub:"Une soirée de rencontres, de musique et de récits.",fin:"Finissage",finDate:"14 novembre 2026",finSub:"La communauté existe-t-elle déjà, ou naît-elle de l’action commune ?",
+knowH:"Découvrir NTU.",
+c1:"Art",c1p:"Photographie, peinture, sculpture, textile.",c2:"Musique",c2p:"DJ sets, R&B et néo-soul en direct.",c3:"Dialogue",c3p:"Le micro passe au public.",c4:"Mémoire",c4p:"Origines, héritage et avenir.",c5:"Poésie",c5p:"Ses propres mots, sa propre voix.",c6:"Rencontre",c6p:"Des échanges loin de la scène.",
+visH:"Nos visions",v1:"Visibilité",v1p:"De jeunes voix de la diaspora racontent elles-mêmes leurs histoires.",v2:"Créativité",v2p:"L’art devient un instrument de changement positif.",v3:"Partage",v3p:"La culture réunit des personnes d’origines différentes.",
+nameH:"Likolo veut dire en haut",lead:"Likolo est un mot lingala qui signifie « en haut ». C’est sous ce nom que notre association se rassemble.",hint:"Cliquez sur un mot pour changer de langue.",
+teamH:"Rendu possible ensemble",teamP:"Merci à la Volkshochschule d’Essen, aux artistes, aux intervenants et à tout le public qui a fait vivre NTU.",
+joinH:"Montez avec nous",j1:"Devenir membre",j1p:"Rejoignez l’association et faites-la avancer.",j2:"Donner un coup de main",j2p:"Aidez-nous, une fois ou régulièrement.",j3:"Faire un don",j3p:"Soutenez nos actions par une contribution.",
+mail:"E-mail",phone:"Téléphone",addr:"Adresse",soon:"à venir",imprint:"Mentions légales à venir",privacy:"Confidentialité à venir",
+ntu1:"Avec NTU., nous voulions offrir à de jeunes artistes afrodiasporiques une plateforme professionnelle pour présenter leurs histoires en toute autonomie. Au cœur de l’exposition : identité, mémoire, migration, appartenance, héritage culturel et avenir.",ntu2:"Le titre fait écho à des mots comme Muntu, Bantu et Ubuntu. Il évoque l’humanité, la solidarité et la communauté.",
+vern1:"Plus de 100 personnes sont venues à l’ouverture, dont la maire (Bürgermeisterin) de la ville d’Essen et le directeur de la Volkshochschule. Les artistes ont présenté leurs œuvres en personne.",vern2:"DJ Katana, de Londres, était aux platines, Maame a dit de la poésie et le chanteur de R&B Sumpa s’est produit en direct.",
+fin1:"Pour la clôture, Jonas Bidiamba a parlé de la Black Community : la communauté existe-t-elle déjà, ou naît-elle de l’action commune ? Un échange intense sur la solidarité et la responsabilité a suivi.",fin2:"DJ Foudjo a accompagné la soirée et l’artiste néo-soul abenasua a chanté en direct.",
+mosDate:"Été 2025, Essen",
+mosaik:"Trois événements autour de la musique, de la cuisine et de la culture du cheveu.",
+rumSub:"La rumba congolaise, en direct sur scène.",
+kochSub:"Cuisines nigériane et turque, préparées ensemble.",
+salSub:"La culture du cheveu noir, racontée et tressée.",
+mos1:"À l’été 2025, nous avons organisé trois événements dans le premier arrondissement (Stadtbezirk I) d’Essen : Rumba Mosaik, Koch Mosaik et Salon Mosaik. Ils ont réuni des personnes d’origines et de générations différentes.",
+mos2:"Le projet a été financé par le Folk Fonds, via le service culturel de la ville d’Essen. Merci à la Volkshochschule d’Essen et au VielRespektZentrum pour leurs locaux.",
+rum1:"Au centre de la soirée : la rumba congolaise, son histoire, son rythme et son importance pour la diaspora africaine. Dans sa conférence, Jonas Bidiamba a raconté sa naissance et son évolution.",
+rum2:"DJ Yannski a mêlé classiques et rumba moderne, et le groupe Felis Hausband a donné un concert. Pembeles Kitchen a servi des bouchées congolaises. Environ 40 personnes étaient présentes.",
+koch1:"Au VielRespektZentrum d’Essen, 15 personnes ont cuisiné ensemble en petits groupes. Avec les cuisiniers Jeffrey et Muntu, les cuisines nigériane et turque se sont rencontrées.",
+koch2:"On a beaucoup raconté, ri et appris les uns des autres. Pour finir, tout le monde a mangé ensemble.",
+sal1:"Au Salon Galo, Phyllis Fuseini a ouvert la soirée par une intervention personnelle sur la culture du cheveu noir, expression d’identité, de résistance et de créativité.",
+sal2:"Puis place à la pratique : coiffer, tresser, crocheter des dreadlocks et coudre des mèches. Le moment fort fut une coupe en direct, accompagnée d’un DJ set."},
+en:{navEvents:"Events",navVision:"Visions",navAbout:"About us",navJoin:"Get involved",h1:"Reaching higher together",more:"Learn more",
+ntuSub:"The exhibition with nine young Afrodiasporic artists.",ntuDate:"18 September to 14 November 2026, Volkshochschule Essen",
+f1:"artists from North Rhine-Westphalia",f2:"floors filled with art",f3:"guests at the opening",
+vern:"Opening night",vernDate:"18 September 2026",vernSub:"An evening of people, music and stories.",fin:"Closing night",finDate:"14 November 2026",finSub:"Does community already exist, or do we create it by acting together?",
+knowH:"Get to know NTU.",
+c1:"Art",c1p:"Photography, painting, sculpture, textiles.",c2:"Music",c2p:"DJ sets, R&B and neo-soul, live.",c3:"Dialogue",c3p:"The microphone goes to the audience.",c4:"Memory",c4p:"Origins, heritage and future.",c5:"Poetry",c5p:"Their own words, their own voice.",c6:"Encounters",c6p:"Conversations away from the stage.",
+visH:"Our visions",v1:"Visibility",v1p:"Young voices of the diaspora tell their own stories.",v2:"Creativity",v2p:"Art becomes an instrument for positive change.",v3:"Taking part",v3p:"Culture brings people of different backgrounds together.",
+nameH:"Likolo means up",lead:"Likolo is Lingala for “up” or “high”. It is the name that brings us together as an association.",hint:"Click a word to change the language.",
+teamH:"Made possible together",teamP:"Thank you to Volkshochschule Essen, all the artists and contributors, and every guest who helped shape NTU.",
+joinH:"Come up with us",j1:"Become a member",j1p:"Belong, and help shape the association.",j2:"Lend a hand",j2p:"Help out once or regularly.",j3:"Donate",j3p:"Support our work with a contribution.",
+mail:"Email",phone:"Phone",addr:"Address",soon:"to follow",imprint:"Legal notice to follow",privacy:"Privacy policy to follow",
+ntu1:"With NTU. we wanted to give young Afrodiasporic artists a professional platform to present their stories on their own terms. The focus was on identity, memory, migration, belonging, cultural heritage and the future.",ntu2:"The title echoes words such as Muntu, Bantu and Ubuntu. It stands for humanity, solidarity and community.",
+vern1:"More than 100 guests came to the opening, among them the Bürgermeisterin (mayor) of the City of Essen and the head of the Volkshochschule. The artists introduced themselves and their work in person.",vern2:"DJ Katana from London played, Maame performed poetry and R&B singer Sumpa sang live.",
+fin1:"To close the exhibition, Jonas Bidiamba spoke about Black Community: does community already exist, or do we create it by acting together? An intense conversation about solidarity and responsibility followed.",fin2:"DJ Foudjo accompanied the evening and neo-soul artist abenasua performed live.",
+mosDate:"Summer 2025, Essen",
+mosaik:"Three events about music, cooking and hair culture.",
+rumSub:"Congolese rumba, live on stage.",
+kochSub:"Nigerian and Turkish cuisine, cooked together.",
+salSub:"Black hair culture, told and braided.",
+mos1:"In summer 2025 we held three events in Essen’s city district I: Rumba Mosaik, Koch Mosaik and Salon Mosaik. They brought together people of different backgrounds and ages.",
+mos2:"The project was funded by the Folk Fonds through the City of Essen’s cultural office. Thank you to Volkshochschule Essen and the VielRespektZentrum for the venues.",
+rum1:"The focus was on Congolese rumba: its history, its rhythm and its meaning for the African diaspora. In his talk, Jonas Bidiamba described how it began and developed.",
+rum2:"DJ Yannski played classics and modern rumba, and live band Felis Hausband gave a concert. Pembeles Kitchen served Congolese finger food. Around 40 guests joined us.",
+koch1:"At the VielRespektZentrum in Essen, 15 participants cooked together in small groups. Guided by the cooks Jeffrey and Muntu, Nigerian and Turkish cuisine came together.",
+koch2:"There were plenty of stories, laughter and things to learn from each other. To finish, everyone ate together.",
+sal1:"At Salon Galo, Phyllis Fuseini opened the evening with a personal talk on Black hair culture and its meaning as an expression of identity, resistance and creativity.",
+sal2:"Then it was time to try things out: styling, braiding, crocheting dreadlocks and sewing in hair. The highlight was a live haircut, accompanied by a DJ set."},
+nl:{navEvents:"Evenementen",navVision:"Visies",navAbout:"Over ons",navJoin:"Meedoen",h1:"Samen de hoogte in",more:"Meer informatie",
+ntuSub:"De tentoonstelling met negen jonge Afrodiasporische kunstenaars.",ntuDate:"18 september tot en met 14 november 2026, Volkshochschule Essen",
+f1:"kunstenaars uit Noordrijn-Westfalen",f2:"verdiepingen vol kunst",f3:"gasten bij de opening",
+vern:"Vernissage",vernDate:"18 september 2026",vernSub:"Een avond vol mensen, muziek en verhalen.",fin:"Finissage",finDate:"14 november 2026",finSub:"Bestaat gemeenschap al, of ontstaat ze pas door samen te handelen?",
+knowH:"Maak kennis met NTU.",
+c1:"Kunst",c1p:"Fotografie, schilderkunst, sculptuur, textiel.",c2:"Muziek",c2p:"Dj-sets, r&b en neosoul, live.",c3:"Dialoog",c3p:"De microfoon gaat naar het publiek.",c4:"Herinnering",c4p:"Afkomst, erfgoed en toekomst.",c5:"Poëzie",c5p:"Eigen woorden, eigen stem.",c6:"Ontmoeting",c6p:"Gesprekken naast het podium.",
+visH:"Onze visies",v1:"Zichtbaarheid",v1p:"Jonge stemmen uit de diaspora vertellen zelf hun verhaal.",v2:"Creativiteit",v2p:"Kunst wordt een instrument voor positieve verandering.",v3:"Meedoen",v3p:"Cultuur brengt mensen met verschillende achtergronden samen.",
+nameH:"Likolo betekent boven",lead:"Likolo is Lingala en betekent ‘boven’ of ‘hoog’. Onder die naam komen we als vereniging samen.",hint:"Klik op een woord om de taal te wijzigen.",
+teamH:"Samen mogelijk gemaakt",teamP:"Dank aan de Volkshochschule Essen, alle kunstenaars en medewerkers en alle gasten die NTU. mee vorm hebben gegeven.",
+joinH:"Ga mee omhoog",j1:"Lid worden",j1p:"Hoor erbij en geef de vereniging mee vorm.",j2:"Meehelpen",j2p:"Steek de handen uit de mouwen, eenmalig of regelmatig.",j3:"Doneren",j3p:"Steun ons werk met een bijdrage.",
+mail:"E-mail",phone:"Telefoon",addr:"Adres",soon:"volgt",imprint:"Colofon volgt",privacy:"Privacyverklaring volgt",
+ntu1:"Met NTU. wilden we jonge Afrodiasporische kunstenaars een professioneel platform bieden om hun verhalen op eigen voorwaarden te tonen. Centraal stonden identiteit, herinnering, migratie, verbondenheid, cultureel erfgoed en toekomst.",ntu2:"De titel verwijst naar woorden als Muntu, Bantu en Ubuntu. Hij staat voor menselijkheid, saamhorigheid en gemeenschap.",
+vern1:"Meer dan 100 gasten kwamen naar de opening, onder wie de burgemeester (Bürgermeisterin) van Essen en de directeur van de Volkshochschule. De kunstenaars stelden zichzelf en hun werk persoonlijk voor.",vern2:"DJ Katana uit Londen draaide, Maame droeg poëzie voor en r&b-zanger Sumpa zong live.",
+fin1:"Ter afsluiting sprak Jonas Bidiamba over Black Community: bestaat gemeenschap al, of ontstaat ze pas door samen te handelen? Er volgde een intens gesprek over saamhorigheid en verantwoordelijkheid.",fin2:"DJ Foudjo begeleidde de avond en neosoulartiest abenasua trad live op.",
+mosDate:"Zomer 2025, Essen",
+mosaik:"Drie evenementen rond muziek, koken en haarcultuur.",
+rumSub:"Congolese rumba, live op het podium.",
+kochSub:"De Nigeriaanse en Turkse keuken, samen gekookt.",
+salSub:"Zwarte haarcultuur, verteld en gevlochten.",
+mos1:"In de zomer van 2025 organiseerden we drie evenementen in stadsdeel I van Essen: Rumba Mosaik, Koch Mosaik en Salon Mosaik. Ze brachten mensen van verschillende afkomst en leeftijd samen.",
+mos2:"Het project werd gefinancierd uit het Folk Fonds via de cultuurdienst van de stad Essen. Dank aan de Volkshochschule Essen en het VielRespektZentrum voor de ruimtes.",
+rum1:"Centraal stond de Congolese rumba: haar geschiedenis, haar ritme en haar betekenis voor de Afrikaanse diaspora. Jonas Bidiamba vertelde in zijn lezing hoe ze ontstond en zich ontwikkelde.",
+rum2:"DJ Yannski draaide klassiekers en moderne rumba, en liveband Felis Hausband gaf een concert. Pembeles Kitchen serveerde Congolese hapjes. Er waren ongeveer 40 gasten.",
+koch1:"In het VielRespektZentrum in Essen kookten 15 deelnemers samen in kleine groepen. Onder leiding van de koks Jeffrey en Muntu ontmoetten de Nigeriaanse en de Turkse keuken elkaar.",
+koch2:"Er werd veel verteld, gelachen en van elkaar geleerd. Tot slot at iedereen samen.",
+sal1:"In Salon Galo opende Phyllis Fuseini de avond met een persoonlijk verhaal over zwarte haarcultuur en haar betekenis als uiting van identiteit, verzet en creativiteit.",
+sal2:"Daarna werd er geoefend: stylen, vlechten, dreadlocks haken en haar innaaien. Het hoogtepunt was een live knipbeurt, begeleid door een dj-set."},
+ln:{navEvents:"Milulu",navVision:"Bimoneli",navAbout:"Biso nani",navJoin:"Sangana na biso",h1:"Elongo tokomata likolo",more:"Yeba mingi",
+ntuSub:"Elakiseli ya misala ya bilenge libwa ya mayele ya ntoki, bana ya diaspora ya Afrika.",ntuDate:"18 sanza ya libwa kino 14 sanza ya zomi na moko 2026, Volkshochschule Essen",
+f1:"bato ya ntoki ya NRW",f2:"etaze etonda na ntoki",f3:"bapaya na mokolo ya ebandeli",
+vern:"Ebandeli",vernDate:"18 sanza ya libwa 2026",vernSub:"Mpokwa ya bato, miziki mpe masolo.",fin:"Bosukisi",finDate:"14 sanza ya zomi na moko 2026",finSub:"Lisanga ezali deja, to ebotamaka ntango tosalaka elongo?",
+knowH:"Yeba NTU.",
+c1:"Ntoki",c1p:"Bafoto, mayemi, bikeko mpe bilamba.",c2:"Miziki",c2p:"Ba DJ, R&B mpe neo-soul.",c3:"Lisolo",c3p:"Mikro ekei epai ya bato.",c4:"Bokundoli",c4p:"Bisika touta, libula mpe lobi.",c5:"Poezi",c5p:"Maloba na bango, mongongo na bango.",c6:"Bokutani",c6p:"Masolo mosika na podium.",
+visH:"Bimoneli na biso",v1:"Komonana",v1p:"Bilenge ya diaspora bazali koyebisa masolo na bango moko.",v2:"Bokeli",v2p:"Ntoki ekomi esaleli mpo na mbongwana ya malamu.",v3:"Kosangana",v3p:"Bonkoko esangisaka bato ya bisika ndenge na ndenge.",
+nameH:"Likolo, nkombo na biso",lead:"Likolo ezali liloba ya Lingala. Na nkombo oyo nde lisanga na biso esanganaka.",hint:"Fina liloba moko mpo na kobongola lokota.",
+teamH:"Tosali yango elongo",teamP:"Matondi na Volkshochschule Essen, na bato nyonso ya ntoki, na basungi mpe na bapaya nyonso ya NTU.",
+joinH:"Yaka tomata elongo",j1:"Kokoma mosangani",j1p:"Kota na lisanga mpe tonga yango elongo na biso.",j2:"Kosunga",j2p:"Pesa loboko, mbala moko to mbala na mbala.",j3:"Kopesa likabo",j3p:"Sunga misala na biso na likabo.",
+mail:"E-mail",phone:"Telefone",addr:"Adresi",soon:"ekoya",imprint:"Impressum ekoya",privacy:"Datenschutz ekoya",
+ntu1:"Na NTU., tolingaki kopesa bilenge ya ntoki ya diaspora ya Afrika esika ya malamu mpo balakisa masolo na bango moko. Makambo ya ntina ezalaki bomoto, bokundoli, kolongwa mboka, kosangana, libula ya bonkoko mpe lobi.",ntu2:"Nkombo yango euti na maloba lokola Muntu, Bantu mpe Ubuntu. Elakisi bomoto, bomoko mpe lisanga.",
+vern1:"Bapaya koleka 100 bayaki na ebandeli, ata Bürgermeisterin ya Essen mpe mokambi ya Volkshochschule. Bato ya ntoki bamilakisaki mpe balakisaki misala na bango.",vern2:"DJ Katana ya Londres abetaki miziki, Maame atangaki poezi mpe moyembi ya R&B Sumpa ayembaki.",
+fin1:"Na bosukisi, Jonas Bidiamba alobaki mpo na Black Community: lisanga ezali deja, to ebotamaka ntango tosalaka elongo? Na nsima bato basololaki makasi mpo na bomoko mpe mokumba.",fin2:"DJ Foudjo abetaki miziki mpe moyembi ya neo-soul abenasua ayembaki.",
+mosDate:"Eleko ya molunge 2025, Essen",
+mosaik:"Milulu misato ya miziki, bilei mpe nsuki.",
+rumSub:"Rumba ya Kongo, na miso ya bato.",
+kochSub:"Bilei ya Nigeria mpe ya Turquie, elambami elongo.",
+salSub:"Bonkoko ya nsuki ya bato bayindo, na masolo mpe na maboko.",
+mos1:"Na eleko ya molunge ya 2025, tosalaki milulu misato na Stadtbezirk I ya Essen: Rumba Mosaik, Koch Mosaik mpe Salon Mosaik. Esangisaki bato ya bisika mpe ya mbula ndenge na ndenge.",
+mos2:"Folk Fonds esungaki mosala oyo na nzela ya Kulturamt ya engumba Essen. Matondi na Volkshochschule Essen mpe na VielRespektZentrum mpo na bisika bapesaki.",
+rum1:"Likambo ya ntina ezalaki rumba ya Kongo: lisolo na yango, rythme na yango mpe ntina na yango mpo na diaspora ya Afrika. Jonas Bidiamba alimbolaki ndenge ebandaki mpe ekolaki.",
+rum2:"DJ Yannski abetaki rumba ya kala mpe ya sika, mpe etuluku Felis Hausband ebetaki miziki. Pembeles Kitchen apesaki bilei ya Kongo. Bapaya soki 40 bazalaki wana.",
+koch1:"Na VielRespektZentrum ya Essen, bato 15 balambaki elongo na bituluku ya mike. Na lisungi ya balambi Jeffrey na Muntu, bilei ya Nigeria mpe ya Turquie ekutanaki.",
+koch2:"Bato basololaki, basekaki mpe bayekolaki moko na mosusu. Na nsuka, bato nyonso baliaki elongo.",
+sal1:"Na Salon Galo, Phyllis Fuseini afungolaki mpokwa na lisolo na ye moko mpo na bonkoko ya nsuki ya bato bayindo, oyo emonisaka bomoto, botemeli mpe bokeli.",
+sal2:"Na nsima bato bamekaki: kobongisa, kotonga nsuki, kosala dreadlocks mpe kotonga nsuki ya kobakisa. Likambo ya kitoko ezalaki kokata nsuki na miso ya bato, elongo na miziki ya DJ."}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const els=$$('[data-t]'),btns=$$('[data-lang]');
+T.de=Object.fromEntries(els.map(e=>[e.dataset.t,e.textContent]));
+const setLang=l=>{
+ if(!T[l])l='de';
+ document.documentElement.lang=l;
+ for(const e of els)e.textContent=T[l][e.dataset.t]??T.de[e.dataset.t];
+ for(const b of btns)b.setAttribute('aria-pressed',b.dataset.lang===l);
+ try{localStorage.setItem('likolo-lang',l)}catch{}
+};
+for(const b of btns)b.addEventListener('click',()=>setLang(b.dataset.lang));
+let saved;try{saved=localStorage.getItem('likolo-lang')}catch{}
+setLang(saved||'de');
+
+// Kacheln reagieren auf den Mauszeiger: Licht folgt, Bild verschiebt sich leicht
+for(const t of $$('.tile,.plain'))t.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse')return;
+ const r=t.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ for(const [k,v] of [['--mx',x+'px'],['--my',y+'px'],['--px',(x/r.width*2-1).toFixed(3)],['--py',(y/r.height*2-1).toFixed(3)]])t.style.setProperty(k,v);
+});
+
+const vis=$$('.vision li'),pics=$$('.vision>img');
+vis.forEach((li,i)=>{const go=()=>vis.forEach((l,j)=>{l.classList.toggle('on',i===j);pics[j].classList.toggle('on',i===j)});
+ li.addEventListener('pointerenter',go);li.addEventListener('click',go)});
+
+for(const b of $$('[data-open]'))b.addEventListener('click',()=>$('#'+b.dataset.open).showModal());
+for(const d of $$('dialog'))d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d.close()});
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),rail=$('#rail'),step=n=>rail.scrollBy({left:n*(rail.children[1].offsetLeft-rail.children[0].offsetLeft),behavior:calm.matches?'auto':'smooth'});
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+}
+</script>
+</body>
+</html>

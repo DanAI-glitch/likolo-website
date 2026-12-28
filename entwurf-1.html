@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Likolo e.V.</title>
+<meta name="description" content="Likolo e.V. – Likolo ist Lingala und bedeutet oben.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light;--sky:#4aacea;--pale:#dcf0fc;--ink:#0b2f4a;--sun:#ffd23f;--white:#fff;--cut:"Lilita One","Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-family:var(--cut);font-weight:400;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,68px)}
+h2{font-size:clamp(34px,4vw,50px)}
+h3{font-size:26px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+header{position:sticky;top:0;z-index:5;background:var(--white)}
+header .wrap{display:flex;align-items:center;gap:12px 28px;padding-block:12px}
+header img{display:block;height:52px;width:auto}
+nav{display:flex;gap:24px;margin-left:auto}
+nav a{flex:none;text-decoration:none;font-weight:600;padding-block:10px}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--sky)}
+.langs{display:flex;gap:2px}
+.langs button{min-width:44px;height:44px;border:0;border-radius:22px;background:none;color:inherit;font:700 15px Figtree,sans-serif;cursor:pointer}
+.langs button:hover{background:var(--pale)}
+.langs button[aria-pressed=true]{background:var(--sun)}
+
+.edge{display:block;width:100%;margin-top:-1px;height:clamp(28px,4vw,56px)}
+.hero{background:var(--sky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-block:24px 72px}
+.hero p{font-size:19px;max-width:32em;margin-top:22px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;border-radius:26px;background:var(--sun);font-weight:700;text-decoration:none;transition:transform .2s}
+.btn.alt{background:var(--white)}
+.btn:hover{transform:translateY(-4px)}
+
+.scene{position:relative;aspect-ratio:600/560;container-type:inline-size}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.word{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:400/222;border:0;padding:6% 0 0;background:none;cursor:pointer;color:var(--ink);font:400 var(--f)/1 var(--cut);animation:drift 7s ease-in-out infinite alternate;animation-delay:var(--d)}
+.word svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;transition:transform .25s}
+html[lang=ln] .scene circle{fill:var(--white)}
+.word:hover svg{transform:scale(1.06)}
+.word[aria-pressed=true] svg{fill:var(--sun)}
+.word{z-index:1;isolation:isolate}
+.hint{text-align:center;font-weight:600;font-size:15px}
+@keyframes drift{from{transform:translateX(-6px)}to{transform:translateX(10px)}}
+
+.about{padding-block:clamp(56px,8vw,110px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.about img{display:block;width:100%;height:auto}
+.about p{margin-top:20px;font-size:18px}
+
+.work{background:var(--pale);padding-bottom:clamp(56px,7vw,100px)}
+.work .wrap{padding-top:32px}
+.three{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.work li:nth-child(2){margin-top:56px}.work li:nth-child(3){margin-top:16px}
+.work li svg{display:block;width:100%;margin-bottom:16px}
+.three p{margin-top:8px;max-width:32em}
+.note{margin-top:36px;font-size:15px}
+
+.join{background:var(--sky);padding-bottom:clamp(64px,8vw,110px);position:relative;overflow:clip}
+.join .wrap{padding-top:32px;position:relative}
+.join .three{margin-top:40px}
+.join li{border-top:4px solid var(--ink);padding-top:18px}
+.sun{position:absolute;right:6%;top:-30px;width:170px;height:170px;border-radius:50%;background:var(--sun)}
+
+.contact{padding-block:16px clamp(56px,7vw,96px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 64px}
+.contact h2+p{margin-top:16px}
+dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding-block:16px;border-bottom:2px solid var(--pale)}
+dt{font-weight:700}
+footer{background:var(--ink);color:var(--white)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:28px;font-size:15px}
+footer span:first-child{margin-right:auto}
+
+@media(max-width:1000px){
+ header .wrap{flex-wrap:wrap;justify-content:space-between}
+ nav{order:3;width:100%;margin:0;gap:4px 22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+ nav a{padding-block:6px}
+ html{scroll-padding-top:130px}
+}
+@media(max-width:760px){
+ header img{height:40px}
+ header .wrap{gap:4px 8px}
+ .langs button{min-width:38px;font-size:14px}
+ .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap{padding-block:20px 44px}
+ .three{grid-template-columns:minmax(0,1fr)}
+ .work li:nth-child(n){margin-top:0}
+ .work li svg{max-width:300px}
+ .sun{width:130px;height:130px;right:-30px;top:0}
+ .join h2{max-width:75%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="cloud" viewBox="0 0 400 222"><path d="M62 214C12 216-8 158 38 136 22 84 78 48 122 74 142 8 238-4 266 54 322 36 366 82 350 126 404 142 398 212 340 214Z"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap">
+  <a href="#top"><img src="logo.png" width="933" height="418" alt="Likolo e.V."></a>
+  <nav>
+   <a href="#about" data-t="navAbout">Über uns</a>
+   <a href="#work" data-t="navWork">Was wir tun</a>
+   <a href="#join" data-t="navJoin">Mitmachen</a>
+   <a href="#contact" data-t="navContact">Kontakt</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Sprache / Language">
+   <button data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+   <button data-lang="fr" lang="fr" aria-label="Français">FR</button>
+   <button data-lang="en" lang="en" aria-label="English">EN</button>
+   <button data-lang="nl" lang="nl" aria-label="Nederlands">NL</button>
+   <button data-lang="ln" lang="ln" aria-label="Lingala">LN</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <svg class="edge" viewBox="0 0 1200 56" preserveAspectRatio="none" fill="#fff" aria-hidden="true"><path d="M0 0H1200V20C1150 52 1080 48 1040 22 980 62 880 60 830 20 780 44 720 42 690 18 620 64 500 60 450 20 400 46 340 42 300 20 230 60 130 56 90 20 60 36 30 34 0 22Z"/></svg>
+ <div class="wrap">
+  <div>
+   <h1 data-t="h1">Gemeinsam hoch hinaus</h1>
+   <p data-t="lead">Likolo ist Lingala und bedeutet „oben“ oder „hoch“. Unter diesem Namen kommen wir als Verein zusammen.</p>
+   <div class="acts"><a class="btn" href="#join" data-t="navJoin">Mitmachen</a><a class="btn alt" href="#about" data-t="more">Mehr über uns</a></div>
+  </div>
+  <div>
+   <div class="scene">
+    <svg viewBox="0 0 600 560" aria-hidden="true">
+     <circle cx="500" cy="82" r="78" fill="#ffd23f"/>
+     <g stroke="#0b2f4a" stroke-width="11" stroke-linecap="round" id="ladder"><path d="M196 552 382 130M264 552 450 130"/></g>
+    </svg>
+    <button class="word" data-lang="de" lang="de" style="--x:0%;--y:72%;--w:37%;--f:7cqw;--d:-1s"><svg fill="#fff" aria-hidden="true"><use href="#cloud"/></svg>oben</button>
+    <button class="word" data-lang="fr" lang="fr" style="--x:58%;--y:62%;--w:40%;--f:7cqw;--d:-5s"><svg fill="#fff" aria-hidden="true"><use href="#cloud"/></svg>en haut</button>
+    <button class="word" data-lang="en" lang="en" style="--x:10%;--y:43%;--w:33%;--f:7.5cqw;--d:-3s"><svg fill="#fff" aria-hidden="true"><use href="#cloud"/></svg>up</button>
+    <button class="word" data-lang="nl" lang="nl" style="--x:66%;--y:36%;--w:34%;--f:6.6cqw;--d:-6s"><svg fill="#fff" aria-hidden="true"><use href="#cloud"/></svg>boven</button>
+    <button class="word" data-lang="ln" lang="ln" style="--x:36%;--y:2%;--w:54%;--f:12cqw;--d:-2s"><svg fill="#fff" aria-hidden="true"><use href="#cloud"/></svg>likolo</button>
+   </div>
+   <p class="hint" style="font-size:15px;max-width:none;margin-top:14px" data-t="hint">Klick auf eine Wolke und die Seite wechselt die Sprache.</p>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <img src="logo.png" width="933" height="418" alt="">
+  <div>
+   <h2 data-t="aboutH">Ein Name, der nach oben zeigt</h2>
+   <p data-t="aboutP">Hier stellt sich der Verein vor: wer wir sind, wie alles begann und was uns antreibt. Der endgültige Text folgt.</p>
+  </div>
+ </div>
+</section>
+
+<section class="work" id="work">
+ <svg class="edge" viewBox="0 0 1200 56" preserveAspectRatio="none" fill="#fff" aria-hidden="true"><path d="M0 0H1200V22C1130 60 1010 58 960 20 910 44 850 42 820 18 750 62 640 60 590 20 540 46 470 44 430 20 370 58 260 58 210 18 160 46 60 50 0 20Z"/></svg>
+ <div class="wrap">
+  <h2 data-t="navWork">Was wir tun</h2>
+  <ul class="three">
+   <li><svg viewBox="0 0 400 222" aria-hidden="true"><use href="#cloud" fill="#fff"/>
+     <g fill="#4aacea"><circle cx="158" cy="98" r="23"/><path d="M116 186C116 142 134 128 158 128S200 142 200 186Z"/></g>
+     <g fill="#0b2f4a"><circle cx="238" cy="86" r="25"/><path d="M192 186C192 136 212 118 238 118S284 136 284 186Z"/></g></svg>
+    <h3 data-t="w1">Begegnung</h3><p data-t="w1p">Menschen zusammenbringen, die sich sonst nicht getroffen hätten.</p></li>
+   <li><svg viewBox="0 0 400 222" aria-hidden="true"><use href="#cloud" fill="#fff"/>
+     <path fill="#0b2f4a" d="M104 98 200 114 296 98V184L200 198 104 184Z"/><path fill="#4aacea" d="M114 86C146 78 180 84 200 102V186C178 172 146 168 114 174Z"/><path fill="#8accf4" d="M286 86C254 78 220 84 200 102V186C222 172 254 168 286 174Z"/></svg>
+    <h3 data-t="w2">Lernen</h3><p data-t="w2p">Wissen teilen und voneinander lernen, in jedem Alter.</p></li>
+   <li><svg viewBox="0 0 400 222" aria-hidden="true"><use href="#cloud" fill="#fff"/>
+     <path fill="#4aacea" d="M146 84C146 130 178 140 178 158L166 194H234L222 158C222 140 254 130 254 84Z"/><path d="M148 92 172 136 186 98 200 142 214 98 228 136 252 92" fill="none" stroke="#0b2f4a" stroke-width="5" stroke-linejoin="round"/><ellipse cx="200" cy="82" rx="56" ry="17" fill="#ffd23f" stroke="#0b2f4a" stroke-width="7"/></svg>
+    <h3 data-t="w3">Kultur</h3><p data-t="w3p">Musik, Sprache und Geschichten lebendig halten.</p></li>
+  </ul>
+  <p class="note" data-t="note">Beispielthemen, bis die eigenen Inhalte da sind.</p>
+ </div>
+</section>
+
+<section class="join" id="join">
+ <div class="sun" aria-hidden="true"></div>
+ <svg class="edge" style="position:relative" viewBox="0 0 1200 56" preserveAspectRatio="none" fill="#dcf0fc" aria-hidden="true"><path d="M0 0H1200V20C1150 52 1080 48 1040 22 980 62 880 60 830 20 780 44 720 42 690 18 620 64 500 60 450 20 400 46 340 42 300 20 230 60 130 56 90 20 60 36 30 34 0 22Z"/></svg>
+ <div class="wrap">
+  <h2 data-t="joinH">Komm mit nach oben</h2>
+  <ul class="three">
+   <li><h3 data-t="j1">Mitglied werden</h3><p data-t="j1p">Gehör dazu und gestalte den Verein mit.</p></li>
+   <li><h3 data-t="j2">Mithelfen</h3><p data-t="j2p">Pack mit an, einmalig oder regelmäßig.</p></li>
+   <li><h3 data-t="j3">Spenden</h3><p data-t="j3p">Unterstütze unsere Arbeit mit einem Beitrag.</p></li>
+  </ul>
+  <div class="acts"><a class="btn" href="#contact" data-t="contactH">Schreib uns</a></div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <svg class="edge" style="margin:-17px 0 40px" viewBox="0 0 1200 56" preserveAspectRatio="none" fill="#4aacea" aria-hidden="true"><path d="M0 0H1200V22C1130 60 1010 58 960 20 910 44 850 42 820 18 750 62 640 60 590 20 540 46 470 44 430 20 370 58 260 58 210 18 160 46 60 50 0 20Z"/></svg>
+ <div class="wrap">
+  <div><h2 data-t="contactH">Schreib uns</h2><p data-t="contactP">Fragen, Ideen oder Lust mitzumachen? Wir freuen uns auf dich.</p></div>
+  <dl>
+   <div><dt data-t="mail">E-Mail</dt><dd data-t="soon">folgt</dd></div>
+   <div><dt data-t="phone">Telefon</dt><dd data-t="soon">folgt</dd></div>
+   <div><dt data-t="addr">Adresse</dt><dd data-t="soon">folgt</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Likolo e.V.</span><span data-t="imprint">Impressum folgt</span><span data-t="privacy">Datenschutz folgt</span></div></footer>
+
+<script>
+{
+// Deutsch steht direkt im HTML. Weitere Sprachen hier pflegen, Schlüssel = data-t.
+const T={
+fr:{navAbout:"Qui sommes-nous",navWork:"Nos actions",navJoin:"Participer",navContact:"Contact",
+h1:"Ensemble, toujours plus haut",lead:"Likolo est un mot lingala qui signifie « en haut ». C’est sous ce nom que notre association se rassemble.",more:"En savoir plus",hint:"Cliquez sur un nuage pour changer de langue.",
+aboutH:"Un nom tourné vers le haut",aboutP:"Ici, l’association se présente : qui nous sommes, comment tout a commencé et ce qui nous anime. Le texte définitif suivra.",
+w1:"Rencontre",w1p:"Réunir des personnes qui ne se seraient jamais croisées.",w2:"Apprentissage",w2p:"Partager les savoirs et apprendre les uns des autres, à tout âge.",w3:"Culture",w3p:"Faire vivre la musique, les langues et les récits.",note:"Thèmes donnés à titre d’exemple, en attendant les contenus définitifs.",
+joinH:"Montez avec nous",j1:"Devenir membre",j1p:"Rejoignez l’association et faites-la avancer.",j2:"Donner un coup de main",j2p:"Aidez-nous, une fois ou régulièrement.",j3:"Faire un don",j3p:"Soutenez nos actions par une contribution.",
+contactH:"Écrivez-nous",contactP:"Des questions, des idées, envie de participer ? Nous serons ravis de vous lire.",mail:"E-mail",phone:"Téléphone",addr:"Adresse",soon:"à venir",imprint:"Mentions légales à venir",privacy:"Confidentialité à venir"},
+en:{navAbout:"About us",navWork:"What we do",navJoin:"Get involved",navContact:"Contact",
+h1:"Reaching higher together",lead:"Likolo is Lingala for “up” or “high”. It is the name that brings us together as an association.",more:"More about us",hint:"Click a cloud to change the language.",
+aboutH:"A name that points upwards",aboutP:"This is where the association introduces itself: who we are, how it all began and what drives us. The final text will follow.",
+w1:"Meeting",w1p:"Bringing together people who might never have met.",w2:"Learning",w2p:"Sharing knowledge and learning from each other at any age.",w3:"Culture",w3p:"Keeping music, language and stories alive.",note:"Sample topics until the real content arrives.",
+joinH:"Come up with us",j1:"Become a member",j1p:"Belong, and help shape the association.",j2:"Lend a hand",j2p:"Help out once or regularly.",j3:"Donate",j3p:"Support our work with a contribution.",
+contactH:"Write to us",contactP:"Questions, ideas or keen to join in? We would love to hear from you.",mail:"Email",phone:"Phone",addr:"Address",soon:"to follow",imprint:"Legal notice to follow",privacy:"Privacy policy to follow"},
+nl:{navAbout:"Over ons",navWork:"Wat we doen",navJoin:"Meedoen",navContact:"Contact",
+h1:"Samen de hoogte in",lead:"Likolo is Lingala en betekent ‘boven’ of ‘hoog’. Onder die naam komen we als vereniging samen.",more:"Meer over ons",hint:"Klik op een wolk om de taal te wijzigen.",
+aboutH:"Een naam die omhoog wijst",aboutP:"Hier stelt de vereniging zich voor: wie we zijn, hoe het begon en wat ons drijft. De definitieve tekst volgt.",
+w1:"Ontmoeting",w1p:"Mensen samenbrengen die elkaar anders nooit hadden ontmoet.",w2:"Leren",w2p:"Kennis delen en van elkaar leren, op elke leeftijd.",w3:"Cultuur",w3p:"Muziek, taal en verhalen levend houden.",note:"Voorbeeldthema’s tot de eigen inhoud er is.",
+joinH:"Ga mee omhoog",j1:"Lid worden",j1p:"Hoor erbij en geef de vereniging mee vorm.",j2:"Meehelpen",j2p:"Steek de handen uit de mouwen, eenmalig of regelmatig.",j3:"Doneren",j3p:"Steun ons werk met een bijdrage.",
+contactH:"Schrijf ons",contactP:"Vragen, ideeën of zin om mee te doen? We horen graag van je.",mail:"E-mail",phone:"Telefoon",addr:"Adres",soon:"volgt",imprint:"Colofon volgt",privacy:"Privacyverklaring volgt"},
+ln:{navAbout:"Biso nani",navWork:"Misala na biso",navJoin:"Sangana na biso",navContact:"Solola na biso",
+h1:"Elongo tokomata likolo",lead:"Likolo ezali liloba ya Lingala. Na nkombo oyo nde lisanga na biso esanganaka.",more:"Yeba biso",hint:"Fina lipata moko mpo na kobongola lokota.",
+aboutH:"Nkombo oyo etalaka likolo",aboutP:"Awa lisanga ekomilakisa: biso nani, ndenge nini ebandaki, mpe nini epesaka biso makasi. Makomi ya nsuka ekoya.",
+w1:"Bokutani",w1p:"Kosangisa bato oyo bakokaki kokutana te.",w2:"Koyekola",w2p:"Kokabola mayele mpe koyekola moko na mosusu, na mbula nyonso.",w3:"Bonkoko",w3p:"Kobatela miziki, minoko mpe masolo na bomoi.",note:"Ezali bandakisa, liboso makambo ya solo eya.",
+joinH:"Yaka tomata elongo",j1:"Kokoma mosangani",j1p:"Kota na lisanga mpe tonga yango elongo na biso.",j2:"Kosunga",j2p:"Pesa loboko, mbala moko to mbala na mbala.",j3:"Kopesa likabo",j3p:"Sunga misala na biso na likabo.",
+contactH:"Komela biso",contactP:"Ozali na mituna to makanisi? Tokosepela koyoka yo.",mail:"E-mail",phone:"Telefone",addr:"Adresi",soon:"ekoya",imprint:"Impressum ekoya",privacy:"Datenschutz ekoya"}
+};
+const els=[...document.querySelectorAll('[data-t]')],btns=[...document.querySelectorAll('[data-lang]')];
+T.de=Object.fromEntries(els.map(e=>[e.dataset.t,e.textContent]));
+function setLang(l){
+ if(!T[l])l='de';
+ document.documentElement.lang=l;
+ for(const e of els)e.textContent=T[l][e.dataset.t]??T.de[e.dataset.t];
+ for(const b of btns)b.setAttribute('aria-pressed',b.dataset.lang===l);
+ try{localStorage.setItem('likolo-lang',l)}catch{}
+}
+for(const b of btns)b.addEventListener('click',()=>setLang(b.dataset.lang));
+let saved;try{saved=localStorage.getItem('likolo-lang')}catch{}
+setLang(saved||'de');
+// Leitersprossen
+let r='';for(let i=0;i<9;i++){const t=.07+i*.107,x=196+186*t,y=552-422*t;r+=`M${x} ${y}h68`}
+document.querySelector('#ladder path').setAttribute('d',document.querySelector('#ladder path').getAttribute('d')+r);
+}
+</script>
+</body>
+</html>
